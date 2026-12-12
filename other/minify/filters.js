@@ -81,6 +81,12 @@ function _applyFilters (list, filters) {
             }
         }
 
+        if (visible && filters.owner) {
+            if (entry.game.owner === filters.owner) {
+                visible = false
+            }
+        }
+
         if (visible && filters.categories.size) {
             if (filters.categoriesAll) {
                 for (let c of filters.categories.values()) {
@@ -205,6 +211,7 @@ let filters = {
     time: 0,
     players: 0,
     age: 999,
+    owner: '',
     categories: new Set,
     categoriesAll: true
 }
@@ -244,6 +251,8 @@ function initFilters (list) {
     let playersOut = document.getElementById('filter-players-out')
 
     let age = document.getElementById('filter-age')
+
+    let owner = document.getElementById('filter-owner')
 
     let hide = document.getElementById('filter-hide')
 
@@ -312,6 +321,19 @@ function initFilters (list) {
         applyFilters()
     })
 
+    owner.addEventListener('change', event => {
+        filters.owner = event.target.value
+        owner.classList.toggle('used', !!filters.owner)
+        applyFilters()
+    })
+    let owners = new Set
+    list.forEach(({ game }) => { if (game.owner) owners.add(game.owner) })
+    for (let name of owners) {
+        let option = document.createElement('option')
+        option.innerText = name
+        owner.appendChild(option)
+    }
+
     hide.addEventListener('change', event => {
         parent.classList.toggle('hide', event.target.checked)
         const date = new Date
@@ -357,6 +379,7 @@ function initFilters (list) {
         name.classList.remove('used')
         time.classList.remove('used')
         players.classList.remove('used')
+        owner.classList.remove('used')
         age.classList.remove('used')
 
         document
@@ -370,6 +393,7 @@ function initFilters (list) {
         filters.time = 0
         filters.players = 0
         filters.age = 999
+        filters.owner = ''
         filters.categories.clear()
 
         applyFilters()
