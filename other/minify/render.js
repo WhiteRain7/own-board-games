@@ -131,7 +131,7 @@ function _gameFrom (template, data) {
             else {
                 span.innerText = addon
             }
-            data.addons.appendChild(span)
+            addons.appendChild(span)
         }
     }
 
