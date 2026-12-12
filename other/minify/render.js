@@ -114,12 +114,33 @@ function _gameFrom (template, data) {
     desc.querySelector('.category').innerText = data.category || '<категории пока не указаны>'
     desc.querySelector('.desc').innerText = data.description ?? '<описание пока не заполнено>'
 
+    let addons = desc.querySelector('.addons')
+    if (data.addons.trim() === '-') {
+        addons.innerText = 'У игры нет дополнений'
+    }
+    else if (!data.addons.trim()) {
+        addons.innerText = '<дополнения пока не указаны>'
+    }
+    else {
+        for (let addon of data.addons.split(/\s*,\s*/g)) {
+            let span = document.createElement('span')
+            if (addon[0] === '+') {
+                span.innerText = addon.slice(1).trim()
+                span.classList.add('owned')
+            }
+            else {
+                span.innerText = addon
+            }
+            data.addons.appendChild(span)
+        }
+    }
+
     let owner = desc.querySelector('.owner')
     if (!data.owner || data.owner.toLowerCase() === 'пикник' || data.owner.toLowerCase() === 'неизвестно') {
         owner.remove()
     }
     else {
-        owner.innerText = `${data.owner} оставил(а) эту игру нам на время, спасибо!`
+        owner.innerText = `Обладатель настолки: ${data.owner}`
     }
 
     return node

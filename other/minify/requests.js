@@ -8,6 +8,7 @@
  * @property {number} age - min allowed age to play game
  * @property {string} category
  * @property {string} genre
+ * @property {string} addons
  * @property {string} description - game description
  *
  * -1 for all non-specified numerals
@@ -83,7 +84,8 @@ function _parse (data) {
             age: _ageFrom(row[5]),
             category: row[6] ?? '',
             genre: row[7] ?? '',
-            description: row[8],
+            addons: row[8] ?? '',
+            description: row[9],
         })
     }
 
