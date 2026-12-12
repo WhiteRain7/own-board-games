@@ -82,7 +82,7 @@ function _applyFilters (list, filters) {
         }
 
         if (visible && filters.owner) {
-            if (entry.game.owner === filters.owner) {
+            if (entry.game.owner !== filters.owner) {
                 visible = false
             }
         }
